@@ -1,0 +1,156 @@
+:root {
+  --blue: #0075bd;
+  --ink: #1a1a1a;
+  --sub: #595959;
+  --underline: #b0b0b0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.45;
+}
+
+/* 左端を表とそろえる */
+.top { background: var(--blue); color: #fff; padding: 14px max(20px, calc((100% - 1560px) / 2 + 20px)); }
+.top h1 { font-size: 26px; line-height: 1.3; }
+.top p { margin-top: 2px; font-size: 14px; }
+
+/* 1列に5年分をひと続きの表にする。subgrid で同じ段の「育成」の位置をそろえる */
+.years {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 20px 20px 4px;
+}
+
+.year {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0 -1px 20px 0; /* 隣の年と罫線を1本にまとめる */
+  border: 1px solid var(--blue);
+}
+
+.year h2 {
+  color: var(--blue);
+  padding: 6px 10px 2px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.picks { list-style: none; }
+
+.pick {
+  display: grid;
+  grid-template-columns: 2.3em minmax(0, 1fr) auto;
+  column-gap: 4px;
+  align-items: baseline;
+  padding: 4px 10px;
+  font-size: 15px;
+}
+
+.rank { font-size: 13px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.name { font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+a.name {
+  justify-self: start;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a.name:hover, a.name:focus-visible { color: var(--blue); text-decoration-color: currentColor; }
+
+.tag { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12.5px; }
+.route { min-width: 3.1em; }
+
+.from {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.from a {
+  color: inherit;
+  text-decoration: underline dotted var(--underline) 1px;
+  text-underline-offset: 3px;
+}
+.from a:hover, .from a:focus-visible { color: var(--blue); text-decoration-color: currentColor; }
+
+/* 同じ出身地・同じ所属の一覧 */
+.same {
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(80vh, 760px);
+  margin: auto;
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--ink);
+  overflow: hidden;
+}
+.same[open] { display: flex; flex-direction: column; }
+.same::backdrop { background: rgb(0 0 0 / 0.45); }
+.same-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--blue);
+}
+.same-head h2 { font-size: 18px; line-height: 1.35; color: var(--blue); }
+.count { margin-left: 10px; color: var(--ink); font-size: 14px; font-weight: 400; white-space: nowrap; }
+.same-head button {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--sub);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.same-head button:hover { border-color: var(--blue); color: var(--blue); }
+.same-head button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.same-list { overflow-y: auto; padding-block: 6px; }
+.club { grid-column: 1; grid-row: 2; font-size: 12px; color: var(--sub); }
+.same .from { grid-row: 2; }
+.same .team + .team::before { content: "→"; display: inline-block; margin-right: 6px; color: var(--sub); }
+.same .current { color: var(--ink); font-weight: 700; }
+.same .pick { grid-template-columns: 7.2em minmax(0, 1fr) auto; padding-inline: 14px; font-size: 15px; }
+
+.dev { margin-top: 6px; border-top: 1px solid var(--blue); }
+.dev h3 { padding: 6px 10px 0; font-size: 13px; color: var(--blue); }
+.none { padding: 2px 10px 9px; font-size: 13px; color: var(--sub); }
+
+.foot { max-width: 1560px; margin: 0 auto; padding: 0 20px 32px; font-size: 13px; color: var(--sub); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px; }
+.legend div { display: flex; gap: 6px; }
+.legend dt { font-weight: 700; color: var(--ink); }
+.foot a { color: var(--blue); }
+
+/* 5列のまま窮屈になる幅では、余白と文字を詰めて名前の折り返しを防ぐ */
+@media (min-width: 1081px) and (max-width: 1320px) {
+  .years { padding-inline: 10px; }
+  .pick { padding-inline: 8px; font-size: 14px; }
+  .from { font-size: 12px; column-gap: 6px; }
+  .tag { gap: 4px; font-size: 12px; }
+  .route { min-width: 0; }
+}
+
+/* 画面が狭いときだけ列を減らす */
+@media (max-width: 1080px) { .years { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .years { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 10px 4px; }
+}
+@media (max-width: 520px) { .years { grid-template-columns: minmax(0, 1fr); } }
